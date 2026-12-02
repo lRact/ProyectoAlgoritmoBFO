@@ -20,8 +20,10 @@ Este repositorio contiene los experimentos para la optimización de hiperparáme
 
 ## 2. Entorno y Dependencias
 Ejecutado con aceleración CUDA en Python 3.x (Python 3.14 recomendado). Instalar dependencias con:<br>
-`pip install pandas torch transformers sacrebleu scikit-learn matplotlib gradio deep-translator`<br>
-Se recomienda general un entorno virtual (.venv) para la ejecucion del proyecto.
+`pip install pandas transformers sacrebleu scikit-learn matplotlib gradio deep-translator`<br>
+Es necesario instalar PyTorch con soporte CUDA para un rendimiento optimo:<br>
+`pip install torch --index-url https://download.pytorch.org/whl/cu126`<br>
+Se recomienda general un entorno virtual (.venv) para la ejecucion e instalacion del proyecto.
 
 Versiones clave:
 * transformers (Hugging Face)

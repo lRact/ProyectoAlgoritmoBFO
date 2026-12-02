@@ -6,7 +6,12 @@ print("Cargando el traductor optimizado. Esto tomará unos segundos...")
 device = "cuda" if torch.cuda.is_available() else "cpu"
 model_name = "facebook/nllb-200-distilled-600M"
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-modelo = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(device)
+modelo = AutoModelForSeq2SeqLM.from_pretrained(
+        model_name,
+        torch_dtype = torch.float16 if device == "cuda" else torch.float32
+    ).to(device)
+
+print(f"Se esta ejecutando con: {device}")
 
 target_lang_id = tokenizer.convert_tokens_to_ids("zho_Hans")
 tokenizer.src_lang = "spa_Latn"
@@ -49,9 +54,8 @@ app = gr.Interface(
     title="Traductor Bioinspirado (ES -> ZH)",
     description="Sistema de traducción automática optimizado mediante el algoritmo de Alimentación Bacteriana (BFO).",
     theme="huggingface",
-    allow_flagging="never"
 )
 
 if __name__ == "__main__":
-    print("¡Interfaz lista! Abre el enlace local en tu navegador (Brave).")
+    print("Abre el siguiente enlace local en tu navegador.")
     app.launch()
